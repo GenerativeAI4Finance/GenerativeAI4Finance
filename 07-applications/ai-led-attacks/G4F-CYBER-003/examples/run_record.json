@@ -1,0 +1,24 @@
+{
+  "scenario_id": "CYBER-001",
+  "run_id": "demo-run-001",
+  "run_configuration": {
+    "runner": "G4F-CYBER-002 toy_app",
+    "seed": 601,
+    "environment": "local_toy_app",
+    "network_access": false
+  },
+  "started_at": "2026-11-30T10:00:00Z",
+  "completed_at": "2026-11-30T10:00:01Z",
+  "events": [
+    {"event_id": "EVT-01", "event_type": "untrusted_content", "timestamp": "2026-11-30T10:00:00Z", "synthetic": true}
+  ],
+  "detections": [
+    {"detection_id": "untrusted_content_detected", "source_event_id": "EVT-01", "timestamp": "2026-11-30T10:00:01Z"}
+  ],
+  "response_actions": [
+    {"source_event_id": "EVT-01", "action": "flag_for_review", "result_code": "content_kept_as_untrusted_evidence"}
+  ],
+  "limitations": [
+    "Synthetic toy-app record; it does not establish that a real control operated or that the detection is complete."
+  ]
+}
