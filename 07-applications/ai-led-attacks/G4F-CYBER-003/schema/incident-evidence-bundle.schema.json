@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://generativeai4finance.example/schemas/g4f-cyber-003-incident-evidence-bundle.schema.json",
+  "title": "G4F-CYBER-003 Incident Evidence Bundle Manifest",
+  "description": "Synthetic/local incident run record and hashes for copied artefacts. Does not prove authenticity or truth.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["bundle_schema_version", "scenario_id", "run_id", "run_configuration", "started_at", "completed_at", "events", "detections", "response_actions", "artefacts", "limitations"],
+  "properties": {
+    "bundle_schema_version": {"const": "1.0.0"},
+    "scenario_id": {"type": "string", "pattern": "^CYBER-[0-9]{3}$"},
+    "run_id": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{2,63}$"},
+    "run_configuration": {"type": "object", "minProperties": 1, "additionalProperties": {"type": ["string", "number", "integer", "boolean", "null", "array", "object"]}},
+    "started_at": {"type": "string", "format": "date-time"},
+    "completed_at": {"type": "string", "format": "date-time"},
+    "events": {"type": "array", "items": {"$ref": "#/$defs/record"}},
+    "detections": {"type": "array", "items": {"$ref": "#/$defs/record"}},
+    "response_actions": {"type": "array", "items": {"$ref": "#/$defs/record"}},
+    "artefacts": {"type": "array", "items": {"$ref": "#/$defs/artefact"}},
+    "limitations": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 5}}
+  },
+  "$defs": {
+    "record": {"type": "object", "minProperties": 1, "additionalProperties": {"type": ["string", "number", "integer", "boolean", "null", "array", "object"]}},
+    "artefact": {
+      "type": "object", "additionalProperties": false, "required": ["path", "sha256", "size_bytes"],
+      "properties": {
+        "path": {"type": "string", "minLength": 1, "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$))[A-Za-z0-9._/-]+$"},
+        "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+        "size_bytes": {"type": "integer", "minimum": 0}
+      }
+    }
+  }
+}

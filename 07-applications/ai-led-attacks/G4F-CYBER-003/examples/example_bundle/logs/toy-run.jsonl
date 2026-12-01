@@ -1,0 +1,2 @@
+{"event_id":"EVT-01","event_type":"untrusted_content","timestamp":"2026-11-30T10:00:00Z","synthetic":true}
+{"detection_id":"untrusted_content_detected","source_event_id":"EVT-01","timestamp":"2026-11-30T10:00:01Z"}
