@@ -1,0 +1,10 @@
+--- SYNTHETIC-DEMO-001@sample-v1
++++ SYNTHETIC-DEMO-001@sample-v2
+@@ -1,4 +1,6 @@
+ SYNTHETIC DEMONSTRATION DOCUMENT — NOT A REAL REGULATORY SOURCE
+ 
+-Section 1. Illustrative baseline text for testing version comparison.
++Section 1. Illustrative revised text for testing version comparison.
+ The sample describes a fictional notice and has no legal or supervisory meaning.
++
++Added sample paragraph: this changed line only demonstrates human review routing.

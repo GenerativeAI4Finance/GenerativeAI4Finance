@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0.0",
+  "document_id": "SYNTHETIC-DEMO-001",
+  "comparison_checked_date": "2026-12-03",
+  "items": [
+    {
+      "item_id": "354b60087389ed45",
+      "source_url": "https://example.invalid/demo-regulatory-notice",
+      "baseline_version": "sample-v1",
+      "current_version": "sample-v2",
+      "baseline_sha256": "880a5deebf1c64fbcafa54fb67bd6458a22527c832f96499de7237e7fed08b0e",
+      "current_sha256": "62a536fb690eba440499b11a30196b103c0ad65fbdeb1a60f201d601742236a0",
+      "review_status": "pending_review",
+      "reviewer_disposition": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "review_notes": null
+    }
+  ]
+}

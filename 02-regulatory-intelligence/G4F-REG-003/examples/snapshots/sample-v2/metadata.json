@@ -1,0 +1,14 @@
+{
+  "schema_version": "1.0.0",
+  "document_id": "SYNTHETIC-DEMO-001",
+  "version_id": "sample-v2",
+  "title": "Synthetic sample consumer-credit notice (fictional)",
+  "regulator": "Demo regulator (fictional)",
+  "jurisdiction": "Example jurisdiction (fictional)",
+  "document_type": "Illustrative notice",
+  "publication_date": null,
+  "status": "illustrative revised snapshot",
+  "source_url": "https://example.invalid/demo-regulatory-notice",
+  "checked_date": "2026-12-02",
+  "content_path": "document.txt"
+}

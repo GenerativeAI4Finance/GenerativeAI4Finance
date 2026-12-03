@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0.0",
+  "document_id": "SYNTHETIC-DEMO-001",
+  "source_url": "https://example.invalid/demo-regulatory-notice",
+  "baseline": {
+    "version_id": "sample-v1",
+    "checked_date": "2026-11-30",
+    "sha256": "880a5deebf1c64fbcafa54fb67bd6458a22527c832f96499de7237e7fed08b0e"
+  },
+  "current": {
+    "version_id": "sample-v2",
+    "checked_date": "2026-12-02",
+    "sha256": "62a536fb690eba440499b11a30196b103c0ad65fbdeb1a60f201d601742236a0"
+  },
+  "comparison_checked_date": "2026-12-03",
+  "content_changed": true,
+  "metadata_changes": [
+    {
+      "field": "status",
+      "baseline": "illustrative baseline snapshot",
+      "current": "illustrative revised snapshot"
+    }
+  ],
+  "change_detected": true,
+  "review_required": true,
+  "automated_legal_impact_assessment": null,
+  "review_note": "Differences are not a determination of legal or supervisory impact; human verification is required."
+}
