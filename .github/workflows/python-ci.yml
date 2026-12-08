@@ -1,0 +1,123 @@
+name: Python CI
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+      - master
+
+permissions:
+  contents: read
+
+concurrency:
+  group: python-ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  tests:
+    name: Tests (${{ matrix.project }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - project: 01-world-models/vs-banking-worldmodel/benchmarks/perception/financial_state_reconstruction/G4F-WM-001
+            requirements: requirements.txt
+          - project: 01-world-models/vs-banking-worldmodel/benchmarks/perception/financial_state_reconstruction/G4F-WM-002
+            requirements: requirements.txt
+          - project: 01-world-models/vs-banking-worldmodel/benchmarks/perception/financial_state_reconstruction/G4F-WM-003
+            requirements: requirements.txt
+          - project: 01-world-models/vs-banking-worldmodel/benchmarks/perception/financial_state_reconstruction/G4F-WM-004
+            requirements: requirements.txt
+          - project: 01-world-models/vs-banking-worldmodel/benchmarks/perception/financial_state_reconstruction/G4F-WM-007
+            requirements: requirements.txt
+          - project: 01-world-models/vs-banking-worldmodel/benchmarks/perception/financial_state_reconstruction/G4F-WM-008
+            requirements: requirements.txt
+          - project: 01-world-models/vs-banking-worldmodel/benchmarks/perception/financial_state_reconstruction/G4F-WM-010
+            requirements: requirements.txt
+          - project: 02-regulatory-intelligence/G4F-REG-002
+            requirements: requirements.txt
+          - project: 02-regulatory-intelligence/G4F-REG-003
+            requirements: requirements.txt
+          - project: 05-tools/token-roi
+            requirements: requirements-dev.txt
+          - project: 07-applications/ai-led-attacks/G4F-CYBER-002
+            requirements: requirements.txt
+          - project: 07-applications/ai-led-attacks/G4F-CYBER-003
+            requirements: requirements.txt
+          - project: 07-applications/enhanced-due-diligence/G4F-EDD-002
+            requirements: requirements.txt
+          - project: 07-applications/enhanced-due-diligence/G4F-EDD-004
+            requirements: requirements.txt
+          - project: 07-applications/enhanced-due-diligence/G4F-EDD-005
+            requirements: requirements.txt
+          - project: 07-applications/enhanced-due-diligence/G4F-EDD-006
+            requirements: requirements.txt
+          - project: 07-applications/enhanced-due-diligence/G4F-EDD-007
+            requirements: requirements.txt
+          - project: 07-applications/enhanced-due-diligence/G4F-EDD-009
+            requirements: requirements.txt
+          - project: 07-applications/gnpa/G4F-GNPA-002
+            requirements: requirements.txt
+          - project: 07-applications/gnpa/G4F-GNPA-003
+            requirements: requirements.txt
+          - project: 07-applications/gnpa/G4F-GNPA-004
+            requirements: requirements.txt
+          - project: 07-applications/swarm-ai/G4F-SW-002
+            requirements: requirements.txt
+          - project: 07-applications/swarm-ai/G4F-SW-003
+            requirements: requirements.txt
+          - project: 07-applications/swarm-ai/G4F-SW-004
+            requirements: requirements.txt
+          - project: 07-applications/swarm-ai/G4F-SW-005
+            requirements: requirements.txt
+          - project: 07-applications/swarm-ai/G4F-SW-006
+            requirements: requirements.txt
+          - project: 07-applications/swarm-ai/G4F-SW-007
+            requirements: requirements.txt
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: ${{ matrix.project }}/${{ matrix.requirements }}
+
+      - name: Install project dependencies
+        working-directory: ${{ matrix.project }}
+        run: python -m pip install --constraint "$GITHUB_WORKSPACE/.github/constraints-ci.txt" -r "${{ matrix.requirements }}"
+
+      - name: Run tests
+        working-directory: ${{ matrix.project }}
+        run: python -m pytest -p no:cacheprovider
+
+  lint-and-types:
+    name: Ruff and mypy (token-roi)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: 05-tools/token-roi/requirements-dev.txt
+
+      - name: Install development dependencies
+        working-directory: 05-tools/token-roi
+        run: python -m pip install --constraint "$GITHUB_WORKSPACE/.github/constraints-ci.txt" -r requirements-dev.txt
+
+      - name: Run Ruff
+        working-directory: 05-tools/token-roi
+        run: python -m ruff check .
+
+      - name: Run mypy
+        working-directory: 05-tools/token-roi
+        run: python -m mypy src/tokenmeter/counting.py src/tokenmeter/pricing.py src/tokenmeter/config.py
