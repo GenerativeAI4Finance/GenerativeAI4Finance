@@ -1,0 +1,3 @@
+# Runtime dependencies pinned to the corresponding G4F-WM-010 requirements.
+numpy==2.5.4
+pandas==3.0.6
