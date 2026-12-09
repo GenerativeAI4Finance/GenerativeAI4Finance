@@ -1,0 +1,16 @@
+# Restrict the repository-root build context to benchmark runtime files only.
+**
+!01-world-models/
+!01-world-models/vs-banking-worldmodel/
+!01-world-models/vs-banking-worldmodel/benchmarks/
+!01-world-models/vs-banking-worldmodel/benchmarks/perception/
+!01-world-models/vs-banking-worldmodel/benchmarks/perception/financial_state_reconstruction/
+!01-world-models/vs-banking-worldmodel/benchmarks/perception/financial_state_reconstruction/G4F-WM-010/
+!01-world-models/vs-banking-worldmodel/benchmarks/perception/financial_state_reconstruction/G4F-WM-010/evaluate.py
+!01-world-models/vs-banking-worldmodel/benchmarks/perception/financial_state_reconstruction/G4F-WM-010/make_synthetic.py
+!01-world-models/vs-banking-worldmodel/benchmarks/perception/financial_state_reconstruction/G4F-WM-010/scenario_eval/
+!01-world-models/vs-banking-worldmodel/benchmarks/perception/financial_state_reconstruction/G4F-WM-010/scenario_eval/**
+!08-ecosystem/
+!08-ecosystem/G4F-DEV-003/
+!08-ecosystem/G4F-DEV-003/requirements-container.txt
+!08-ecosystem/G4F-DEV-003/run-benchmark

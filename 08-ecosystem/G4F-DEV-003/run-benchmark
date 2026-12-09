@@ -1,0 +1,39 @@
+#!/bin/sh
+set -eu
+
+# Allow diagnostic commands while preserving the synthetic benchmark as default.
+if [ "$#" -gt 0 ]; then
+    exec "$@"
+fi
+
+input_dir=${INPUT_DIR:-/input}
+output_dir=${OUTPUT_DIR:-/output}
+predictions="$input_dir/predictions.csv"
+outcomes="$input_dir/outcomes.csv"
+report="$output_dir/reports/benchmark-report"
+
+mkdir -p "$output_dir/reports"
+
+if [ -f "$predictions" ] || [ -f "$outcomes" ]; then
+    if [ ! -f "$predictions" ] || [ ! -f "$outcomes" ]; then
+        echo "Input mount must contain both predictions.csv and outcomes.csv." >&2
+        exit 2
+    fi
+else
+    generated_input="$output_dir/input"
+    mkdir -p "$generated_input"
+    python /opt/benchmark/make_synthetic.py \
+        --seed "$DATA_SEED" \
+        --entities-per-scenario "$ENTITIES_PER_SCENARIO" \
+        --out "$generated_input"
+    predictions="$generated_input/predictions.csv"
+    outcomes="$generated_input/outcomes.csv"
+fi
+
+python /opt/benchmark/evaluate.py \
+    --predictions "$predictions" \
+    --outcomes "$outcomes" \
+    --out "$report" \
+    --seed "$EVALUATION_SEED" \
+    --n-boot "$N_BOOT" \
+    --n-bins "$N_BINS"
