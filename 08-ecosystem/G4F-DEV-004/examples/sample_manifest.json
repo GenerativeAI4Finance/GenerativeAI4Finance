@@ -1,0 +1,42 @@
+{
+  "manifest_version": "1.0.0",
+  "created_at_utc": "2026-12-10T12:00:00Z",
+  "run_id": "gnpa-metrics-synthetic-20261210-001",
+  "dataset_version": "synthetic-credit-risk-1.0.0",
+  "dataset_reference": {
+    "uri": "data/synthetic-credit-risk-v1.csv",
+    "sha256": "4f9fadd2be9c2c42730b195eca9c786a373b13fc4c96950eb687abc7d877e338",
+    "synthetic": true
+  },
+  "benchmark_version": "1.0.0",
+  "model_identifier": "synthetic-baseline-logistic-v1",
+  "configuration": {
+    "positive_label": 1,
+    "threshold": 0.5,
+    "split": "held-out-test"
+  },
+  "code_revision": "8ad2e904cf3cbbc967b71b5c567c7f63e5e5e83d",
+  "working_tree_clean": true,
+  "seed": 20261210,
+  "environment": {
+    "python_version": "3.12.12",
+    "platform": "Linux x86_64",
+    "dependencies": {
+      "numpy": "2.5.4",
+      "pandas": "3.0.6",
+      "scikit-learn": "1.9.1"
+    }
+  },
+  "output_artifacts": [
+    {
+      "uri": "reports/metrics.json",
+      "sha256": "ee6dbddd05aa82c0e7610c38ed8258fb839856dcc53a3efa631178ca3be2a091",
+      "media_type": "application/json"
+    },
+    {
+      "uri": "reports/summary.csv",
+      "sha256": "3f462e2ed54d6d02c502d4001a8b166f5460598ea3317028a6af68731f42b1b8",
+      "media_type": "text/csv"
+    }
+  ]
+}

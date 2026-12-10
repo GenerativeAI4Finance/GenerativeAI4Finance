@@ -1,0 +1,186 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://generativeai4finance.example/schemas/run-manifest.schema.json",
+  "title": "GenerativeAI4Finance Benchmark Run Manifest",
+  "description": "Reproducibility metadata and artifact references for one benchmark run. Do not include credentials or raw input records.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "manifest_version",
+    "created_at_utc",
+    "run_id",
+    "dataset_version",
+    "dataset_reference",
+    "benchmark_version",
+    "model_identifier",
+    "configuration",
+    "code_revision",
+    "working_tree_clean",
+    "seed",
+    "environment",
+    "output_artifacts"
+  ],
+  "properties": {
+    "manifest_version": {
+      "const": "1.0.0"
+    },
+    "created_at_utc": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "Z$"
+    },
+    "run_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "dataset_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "dataset_reference": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "uri",
+        "sha256",
+        "synthetic"
+      ],
+      "properties": {
+        "uri": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "synthetic": {
+          "type": "boolean"
+        }
+      }
+    },
+    "benchmark_version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "model_identifier": {
+      "type": "string",
+      "minLength": 1
+    },
+    "configuration": {
+      "$ref": "#/$defs/safeObject"
+    },
+    "code_revision": {
+      "type": "string",
+      "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64})$",
+      "description": "Full Git commit ID (SHA-1 or SHA-256 object format)."
+    },
+    "working_tree_clean": {
+      "const": true
+    },
+    "seed": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "environment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "python_version",
+        "platform",
+        "dependencies"
+      ],
+      "properties": {
+        "python_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "platform": {
+          "type": "string",
+          "minLength": 1
+        },
+        "dependencies": {
+          "type": "object",
+          "propertyNames": {
+            "$ref": "#/$defs/safePropertyName"
+          },
+          "additionalProperties": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "output_artifacts": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "uri",
+          "sha256"
+        ],
+        "properties": {
+          "uri": {
+            "type": "string",
+            "minLength": 1
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "media_type": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "safeObject": {
+      "type": "object",
+      "propertyNames": {
+        "$ref": "#/$defs/safePropertyName"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/safeValue"
+      }
+    },
+    "safeValue": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "number"
+        },
+        {
+          "type": "integer"
+        },
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "null"
+        },
+        {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/safeValue"
+          }
+        },
+        {
+          "$ref": "#/$defs/safeObject"
+        }
+      ]
+    },
+    "safePropertyName": {
+      "type": "string",
+      "not": {
+        "pattern": "(?:(?:^|[_-])(?:[Aa][Pp][Ii][_-]?[Kk][Ee][Yy]|(?:[Aa][Pp][Ii]|[Aa]uth|[Bb]earer)[_-]?[Tt]oken|[Aa]ccess[_-]?[Tt]oken|[Rr]efresh[_-]?[Tt]oken|[Pp]assword|[Pp]asswd|[Ss]ecret|[Cc]redential|[Pp]rivate[_-]?[Kk]ey|[Aa]uthorization)(?:$|[_-])|(?:^|[_-])[Rr]aw[_-]?(?:[Ii]nput|[Dd]ata|[Rr]ecords?|[Ss]amples?)(?:$|[_-])|(?:^|[_-])(?:[Ii]nput|[Rr]ecord|[Ss]ample)[_-](?:[Dd]ata|[Rr]ecords?|[Ss]amples?)(?:$|[_-])|(?:^|[_-])(?:[Pp]ayload|[Mm]essages?)(?:$|[_-])|(?:^|[_-])[Pp]rompt(?:[_-]?[Tt]ext)?$|(?:^|[_-])(?:[Rr]ecords?|[Rr]ows)$)"
+      }
+    }
+  }
+}
